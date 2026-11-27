@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criptografia de Senhas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>🔐 Criptografia de Senhas</h1>
+
+        <p>
+            Digite uma senha numérica para inverter digitalmente
+            cada dígito utilizando o cálculo 9 - dígito.
+        </p>
+
+        <label for="senha">Senha original:</label>
+        <input
+            type="text"
+            id="senha"
+            placeholder="Digite sua senha"
+            maxlength="30"
+            inputmode="numeric"
+        >
+
+        <button onclick="criptografar()">Criptografar senha</button>
+
+        <div class="resultado">
+            <h3>Senha criptografada:</h3>
+            <p id="resultado">Aguardando senha...</p>
+        </div>
+
+        <p id="erro"></p>
+    </div>
+
+    <script>
+        function criptografar() {
+            const senha = document.getElementById("senha").value;
+            const resultado = document.getElementById("resultado");
+            const erro = document.getElementById("erro");
+
+            erro.textContent = "";
+
+            if (!/^\d+$/.test(senha)) {
+                erro.textContent = "Digite apenas números!";
+                resultado.textContent = "Aguardando senha...";
+                return;
+            }
+
+            let senhaCriptografada = "";
+
+            for (let numero of senha) {
+                let invertido = 9 - parseInt(numero);
+                senhaCriptografada += invertido.toString();
+            }
+
+            resultado.textContent = senhaCriptografada;
+        }
+    </script>
+
+</body>
+</html>
